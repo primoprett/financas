@@ -139,6 +139,11 @@ grant execute on function public.create_household(text) to authenticated;
 revoke all on function public.join_household(text, text) from public, anon;
 grant execute on function public.join_household(text, text) to authenticated;
 
+-- Permissões das tabelas (a segurança fina fica nas regras acima)
+grant usage on schema public to anon, authenticated;
+grant select on public.households, public.members to authenticated;
+grant select, insert, update, delete on public.items to authenticated;
+
 -- Tempo real: quando um lança, o celular do outro atualiza sozinho
 do $$ begin
   alter publication supabase_realtime add table public.items;

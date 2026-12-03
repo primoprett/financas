@@ -3,5 +3,5 @@
 // Nunca coloque aqui a chave "service_role".
 window.FIN_CONFIG = {
   url: 'https://saovvzanqklwwbjzuaer.supabase.co',
-  key: ''
+  key: 'sb_publishable_Ih8sjpMvRRT0KaTrSNMm0A_A_b6M4mQ'
 };
