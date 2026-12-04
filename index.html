@@ -55,6 +55,12 @@ h2 button{font-size:15px;font-weight:500;color:var(--mu);min-height:32px}
 .t small,.bud small{display:block;font-size:13px;color:var(--mu)}
 .v{font-weight:600;text-align:right}
 .pos{color:var(--ok)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
+.pill{display:flex;gap:6px;align-items:baseline;min-height:36px;padding:7px 12px;border-radius:18px;background:rgb(255 255 255/.5);border:1px solid var(--edge);font-size:14px}
+.pill span{color:var(--mu)}
+.pill b{font-weight:600}
+.free .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-bottom:10px}
+.free .top b{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .mini{height:32px;padding:0 12px;border-radius:16px;background:rgb(255 255 255/.6);border:1px solid var(--edge);font-size:14px;font-weight:600;flex:none}
 .bud{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--ln)}
 .bud:last-child{border:0}
@@ -238,9 +244,13 @@ function vHome(){
   const next=st.bills.filter(b=>match(b,f)&&active(b)&&!isDone(b)).sort((a,b)=>a.day-b.day).slice(0,3);
   const buds=st.budgets.filter(b=>f==='tudo'||b.p===f).map(b=>[b,b.v?budSpent(b)/b.v:0]).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const recent=sortTx(st.tx.filter(t=>match(t,f)&&!t.pend)).slice(0,5);
-  return fSeg()+`<section><div class="lbl">Livre para gastar em ${MES[M]}</div><div class="big num" style="${c.free<0?'color:var(--bad)':''}">${R(c.free)}</div>
+  const accs=st.accounts.filter(a=>f==='tudo'||f==='casa'||a.o===f),tot=accs.reduce((s,a)=>s+bal(a.id),0);
+  return fSeg()+`<section><div class="lbl">${f==='primo'||f==='cacau'?'Saldo de '+esc(P[f])+' nas contas':'Saldo total nas contas'}</div><div class="big num" style="${tot<0?'color:var(--bad)':''}">${R(tot)}</div>
+  <div class="pills">${accs.map(a=>{const v=bal(a.id);return `<button class="pill" data-a="acc:${esc(a.id)}" aria-label="Corrigir saldo ${esc(a.n)}"><span>${esc(a.s)}</span><b class="num" style="${v<0?'color:var(--bad)':''}">${R(v)}</b></button>`}).join('')}</div></section>
+  <div class="card pad free">${c.total?`<div class="top"><span>Livre para gastar no mês</span><b class="num" style="${c.free<0?'color:var(--bad)':''}">${R(c.free)}</b></div>
   <div class="pace" aria-hidden="true"><div class="bar"><i style="width:${Math.min(vr,1)*100}%;background:var(--${tn})"></i></div><span class="tick" style="left:${frac*100}%"></span></div>
-  <p class="note"><b style="color:var(--${tn})">${msg}.</b> Variáveis: ${R(c.varS)} de ${R(c.varT)} · dia ${DAY} de ${daysIn}</p></section>`
+  <p class="note"><b style="color:var(--${tn})">${msg}.</b> Gastos variáveis: ${R(c.varS)} de ${R(c.varT)} · dia ${DAY} de ${daysIn}</p>`
+  :`<div class="top"><span>Livre para gastar no mês</span><button class="mini" data-a="tab:planejar">Definir orçamento</button></div><p class="note" style="margin:0">Sem orçamento para este mês ainda. Gastos até agora: ${R(c.spent)}.</p>`}</div>`
   +(pend.length?`<h2>Do Apple Pay, para classificar</h2><div class="card">${pend.map(txRow).join('')}</div>`:'')
   +(inc?`<h2>Renda de ${MES[M]}</h2><div class="card">${inc}</div>`:'')
   +(next.length?`<h2>Próximas contas <button data-a="tab:contas">Ver todas</button></h2><div class="card">${next.map(billRow).join('')}</div>`:'')
