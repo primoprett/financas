@@ -1,5 +1,5 @@
 // Guarda o app para abrir rápido e sem internet. Os dados vêm sempre do Supabase.
-const C = 'financas-v3';
+const C = 'financas-v4';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
